@@ -1,6 +1,5 @@
 import pino from "pino";
 
-
 const isDevelopment = process.env.NODE_ENV === "development";
 
 export const logger = pino({
@@ -18,13 +17,13 @@ export const logger = pino({
             }
           : {},
       },
-      {
-        target: "pino/file",
-        options: {
-          destination: "./logs/app.log",
-          mkdir: true,
-        },
-      },
+      // {
+      //   target: "pino/file",
+      //   options: {
+      //     destination: "./logs/app.log",
+      //     mkdir: true,
+      //   },
+      // },
     ],
   },
 });
