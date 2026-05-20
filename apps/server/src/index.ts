@@ -68,5 +68,5 @@ app.get("/all-post/:authorId", async (c: Context) => {
   const result = await postService.getAllPostsByAuthor(parsedParams.data.authorId);
   return c.json(result);
 });
-
+export type AppType = typeof app;
 export default app;
