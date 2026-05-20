@@ -1,17 +1,17 @@
+import type { CreatePostInput } from "@repo/validation";
 import { prisma } from "@repo/db";
 
-const createPost = async (postData: any) => {
+const createPost = async (postData: CreatePostInput) => {
   const result = await prisma.post.create({
     data: postData,
   });
   return result;
 };
 
-const getAllPostsByAuthor = async (authorId: string) => {
-  const convertedAuthorId = parseInt(authorId, 10);
+const getAllPostsByAuthor = async (authorId: number) => {
   const result = await prisma.post.findMany({
     where: {
-      authorId: convertedAuthorId,
+      authorId,
     },
   });
   return result;

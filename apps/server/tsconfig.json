@@ -10,7 +10,8 @@
     "moduleDetection": "force",
     "moduleResolution": "bundler",
     "paths": {
-      "@repo/db": ["../../packages/db/index.ts"]
+      "@repo/db": ["../../packages/db/index.ts"],
+      "@repo/validation": ["../../packages/validation/index.ts"]
     },
     "skipLibCheck": true,
     "types": ["bun"]
