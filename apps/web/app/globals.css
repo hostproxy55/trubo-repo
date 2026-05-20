@@ -1,24 +1,29 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #f7f1e8;
+  --foreground: #1f2937;
+  --panel: rgba(255, 255, 255, 0.72);
+  --line: rgba(126, 79, 28, 0.16);
+  --accent: #c96f2d;
+  --accent-deep: #8a3f17;
+  --muted: #6b7280;
+  --shadow: 0 24px 70px rgba(120, 78, 29, 0.12);
 }
 
 html,
 body {
   max-width: 100vw;
+  min-height: 100%;
   overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
+  background:
+    radial-gradient(circle at top left, rgba(245, 195, 109, 0.34), transparent 24%),
+    radial-gradient(circle at top right, rgba(226, 128, 75, 0.16), transparent 22%),
+    linear-gradient(180deg, #f9f3ea 0%, #f3ede3 46%, #efe7dc 100%);
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
 * {
@@ -27,24 +32,27 @@ body {
   margin: 0;
 }
 
+*::selection {
+  color: #fff7ed;
+  background: var(--accent-deep);
+}
+
 a {
   color: inherit;
   text-decoration: none;
 }
 
-.imgDark {
-  display: none;
+button,
+input,
+textarea {
+  font: inherit;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+input,
+textarea {
+  outline: none;
+}
 
-  .imgLight {
-    display: none;
-  }
-  .imgDark {
-    display: unset;
-  }
+.appBody {
+  min-height: 100vh;
 }

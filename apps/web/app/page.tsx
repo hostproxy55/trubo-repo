@@ -1,102 +1,195 @@
-import Image, { type ImageProps } from "next/image";
-import { Button } from "@repo/ui/button";
 import styles from "./page.module.css";
 
-type Props = Omit<ImageProps, "src"> & {
-  srcLight: string;
-  srcDark: string;
-};
+const userSamples = [
+  {
+    id: "USR-001",
+    name: "Ava Patel",
+    email: "ava@example.com",
+    status: "Active",
+  },
+  {
+    id: "USR-002",
+    name: "Noah Carter",
+    email: "noah@example.com",
+    status: "Pending",
+  },
+];
 
-const ThemeImage = (props: Props) => {
-  const { srcLight, srcDark, ...rest } = props;
-
-  return (
-    <>
-      <Image {...rest} src={srcLight} className="imgLight" />
-      <Image {...rest} src={srcDark} className="imgDark" />
-    </>
-  );
-};
+const postSamples = [
+  {
+    id: "POST-104",
+    title: "Product launch checklist",
+    author: "Ava Patel",
+    published: "Published",
+  },
+  {
+    id: "POST-105",
+    title: "Notes for next sprint",
+    author: "Noah Carter",
+    published: "Draft",
+  },
+];
 
 export default function Home() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <ThemeImage
-          className={styles.logo}
-          srcLight="turborepo-dark.svg"
-          srcDark="turborepo-light.svg"
-          alt="Turborepo logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>apps/web/app/page.tsx</code>
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new/clone?demo-description=Learn+to+implement+a+monorepo+with+a+two+Next.js+sites+that+has+installed+three+local+packages.&demo-image=%2F%2Fimages.ctfassets.net%2Fe5382hct74si%2F4K8ZISWAzJ8X1504ca0zmC%2F0b21a1c6246add355e55816278ef54bc%2FBasic.png&demo-title=Monorepo+with+Turborepo&demo-url=https%3A%2F%2Fexamples-basic-web.vercel.sh%2F&from=templates&project-name=Monorepo+with+Turborepo&repository-name=monorepo-turborepo&repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fturborepo%2Ftree%2Fmain%2Fexamples%2Fbasic&root-directory=apps%2Fdocs&skippable-integrations=1&teamSlug=vercel&utm_source=create-turbo"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://turborepo.dev/docs?utm_source"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
+      <div className={styles.hero}>
+        <p className={styles.eyebrow}>User And Post Workspace</p>
+        <h1>Simple screens for creating users, checking profiles, and planning posts.</h1>
+        <p className={styles.lead}>
+          This is a clean frontend mockup only. The forms are ready for you to connect
+          to the backend later.
+        </p>
+        <div className={styles.heroMeta}>
+          <span>4 ready sections</span>
+          <span>No API connected yet</span>
+          <span>Responsive layout</span>
         </div>
-        <Button appName="web" className={styles.secondary}>
-          Open alert
-        </Button>
+      </div>
+
+      <main className={styles.grid}>
+        <section className={styles.card}>
+          <div className={styles.cardHeader}>
+            <div>
+              <p className={styles.kicker}>Create User</p>
+              <h2>Add a new user profile</h2>
+            </div>
+            <span className={styles.badge}>Form</span>
+          </div>
+
+          <form className={styles.form}>
+            <label className={styles.field}>
+              <span>Name</span>
+              <input type="text" placeholder="Enter full name" />
+            </label>
+
+            <label className={styles.field}>
+              <span>Email</span>
+              <input type="email" placeholder="name@example.com" />
+            </label>
+
+            <div className={styles.actions}>
+              <button type="button" className={styles.primaryButton}>
+                Create User
+              </button>
+              <button type="reset" className={styles.secondaryButton}>
+                Clear
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section className={styles.card}>
+          <div className={styles.cardHeader}>
+            <div>
+              <p className={styles.kicker}>Get User</p>
+              <h2>Search one user</h2>
+            </div>
+            <span className={styles.badge}>Preview</span>
+          </div>
+
+          <form className={styles.form}>
+            <label className={styles.field}>
+              <span>User ID</span>
+              <input type="text" placeholder="Search by user id" />
+            </label>
+
+            <button type="button" className={styles.primaryButton}>
+              Get User
+            </button>
+          </form>
+
+          <div className={styles.previewStack}>
+            {userSamples.map((user) => (
+              <article key={user.id} className={styles.previewCard}>
+                <div>
+                  <p className={styles.previewLabel}>{user.id}</p>
+                  <h3>{user.name}</h3>
+                </div>
+                <span className={styles.status}>{user.status}</span>
+                <p className={styles.previewText}>{user.email}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={`${styles.card} ${styles.wideCard}`}>
+          <div className={styles.cardHeader}>
+            <div>
+              <p className={styles.kicker}>Create Post</p>
+              <h2>Draft a post for a selected user</h2>
+            </div>
+            <span className={styles.badge}>Editor</span>
+          </div>
+
+          <form className={styles.form}>
+            <div className={styles.twoColumn}>
+              <label className={styles.field}>
+                <span>Title</span>
+                <input type="text" placeholder="Post title" />
+              </label>
+
+              <label className={styles.field}>
+                <span>Author ID</span>
+                <input type="text" placeholder="Attach user id" />
+              </label>
+            </div>
+
+            <label className={styles.field}>
+              <span>Content</span>
+              <textarea rows={5} placeholder="Write the post content here..." />
+            </label>
+
+            <label className={styles.checkboxRow}>
+              <input type="checkbox" />
+              <span>Mark this post as published</span>
+            </label>
+
+            <div className={styles.actions}>
+              <button type="button" className={styles.primaryButton}>
+                Create Post
+              </button>
+              <button type="reset" className={styles.secondaryButton}>
+                Reset
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section className={`${styles.card} ${styles.wideCard}`}>
+          <div className={styles.cardHeader}>
+            <div>
+              <p className={styles.kicker}>User Posts</p>
+              <h2>Fetch all posts by one user</h2>
+            </div>
+            <span className={styles.badge}>List</span>
+          </div>
+
+          <form className={styles.filterBar}>
+            <label className={styles.field}>
+              <span>Author ID</span>
+              <input type="text" placeholder="Enter author id" />
+            </label>
+
+            <button type="button" className={styles.primaryButton}>
+              Fetch Posts
+            </button>
+          </form>
+
+          <div className={styles.postList}>
+            {postSamples.map((post) => (
+              <article key={post.id} className={styles.postItem}>
+                <div>
+                  <p className={styles.previewLabel}>{post.id}</p>
+                  <h3>{post.title}</h3>
+                  <p className={styles.previewText}>Author: {post.author}</p>
+                </div>
+                <span className={styles.status}>{post.published}</span>
+              </article>
+            ))}
+          </div>
+        </section>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://vercel.com/templates?search=turborepo&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://turborepo.dev?utm_source=create-turbo"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to turborepo.dev →
-        </a>
-      </footer>
     </div>
   );
 }
